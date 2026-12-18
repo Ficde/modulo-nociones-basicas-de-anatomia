@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD NOCIONES BÁSICAS DE ANATOMÍA</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -336,7 +356,7 @@
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -363,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Nociones básicas de anatomía</div>
+            <div class="module-tag">Módulo: NOCIONES BÁSICAS DE ANATOMÍA</div>
         </header>
 
         <div id="selectionScreen">
@@ -379,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Nociones básicas de anatomía y su utilidad para describir el cuerpo con precisión.</div>
+                    <div class="block-desc">jerarquía biológica, sistemas y aparatos, tejido óseo y médula, articulaciones, cráneo y columna, sistema cardiovascular, respiratorio, digestivo, nervioso, endocrino y piel.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Referencias anatómicas y lenguaje técnico indispensables para la comprensión, la comunicación profesional y la seguridad en prácticas corporales.</div>
+                    <div class="block-desc">confusión entre médula ósea y espinal, diferencias entre ligamentos y tendones, fallas en el esfínter esofágico, déficit de oxígeno cerebral, alteraciones endocrinas y diabetes.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Planos, posición anatómica, terminología y organización corporal a situaciones formativas donde se requiere ubicar estructuras y comunicar sin confusiones.</div>
+                    <div class="block-desc">deportista con esguince de tobillo, adulto mayor con desgaste cartilaginoso, paciente con cifosis o lordosis, adaptación torácica en el embarazo, trauma cervical y control urinario.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Uso operativo de posición anatómica, planos y terminología mediante acciones y evaluaciones para estudiar y describir estructuras de forma metódica y responsable.</div>
+                    <div class="block-desc">palpación de reparos óseos del miembro superior e inferior, exploración topográfica de abdomen y tórax, seguimiento de la filtración renal, evaluación de nervios craneales y registro anatómico.</div>
                 </div>
             </div>
         </div>
@@ -448,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -494,612 +514,549 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
-const modules = {
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Organización biológica",
+                    title: "Jerarquía estructural del cuerpo humano",
+                    instruction: "Define la relación jerárquica entre células, tejidos, órganos, sistemas y aparatos en el organismo.",
+                    tutor: "Considera cómo las células diferenciadas se agrupan en tejidos, estos en órganos y luego en sistemas.",
+                    explanation: "Comprender la jerarquía biológica desde los tejidos permite entender la función de los sistemas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["jerarq", "tejido", "sistem", "compre", "biolog", "permit", "entend", "funcio", "define", "relaci"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Conceptos anatómicos",
+                    title: "Diferencia entre sistema y aparato biológico",
+                    instruction: "Clasifica la distinción estructural entre un sistema homogéneo y un aparato heterogéneo.",
+                    tutor: "Analiza si los órganos comparten un mismo tipo de tejido y origen embriológico o si son heterogéneos.",
+                    explanation: "Un sistema agrupa órganos semejantes mientras un aparato integra tejidos diferentes con un fin común.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sistem", "aparat", "tejido", "agrupa", "organo", "semeja", "mientr", "integr", "difere", "comun"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Tejido esquelético",
+                    title: "Células especializadas y tipos de médula ósea",
+                    instruction: "Selecciona los tres componentes celulares y medulares que integran la estructura interna de los huesos.",
+                    items: [
+                        { text: "Osteoblastos encargados de calcificar el hueso en formación", correct: true },
+                        { text: "Osteocitos que mantienen sana la estructura del tejido óseo", correct: true },
+                        { text: "Médula ósea roja productora de glóbulos rojos, blancos y plaquetas", correct: true },
+                        { text: "Neuronas motoras que generan impulsos eléctricos dentro del cartílago", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa las células formadoras y mantenedoras del hueso junto con la médula hematopoyética.",
+                    explanation: "Los osteoblastos, los osteocitos y la médula roja sostienen la vitalidad y renovación ósea."
+                },
+                {
+                    type: 'text',
+                    badge: "Uniones esqueléticas",
+                    title: "Clasificación estructural y funcional articular",
+                    instruction: "Detalla las categorías de articulaciones según su tejido de unión y su grado de movilidad.",
+                    tutor: "Observa la correspondencia entre sinartrosis inmóviles, anfiartrosis limitadas y diartrosis libres.",
+                    explanation: "Distinguir uniones fibrosas de cavidades sinoviales explica el amplio rango de las diartrosis.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["fibros", "sinovi", "diartr", "distin", "unione", "cavida", "explic", "amplio", "rango", "detall"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Soporte axial",
+                    title: "Composición y curvaturas de la columna vertebral",
+                    instruction: "Completar la frase<br><br>La columna vertebral se compone de 33 vértebras separadas por discos ________________, presentando curvaturas fisiológicas de ________ en las regiones cervical y lumbar, y de _______ en las regiones torácica y sacrococcígea.",
+                    blanks: ["intervertebrales", "lordosis", "cifosis"],
+                    tutor: "Recuerda el nombre del cartílago amortiguador entre vértebras y las dos curvaturas sagitales.",
+                    explanation: "Los discos intervertebrales junto a la lordosis y la cifosis absorben impactos y equilibran el torso."
+                },
+                {
+                    type: 'text',
+                    badge: "Circulación sanguínea",
+                    title: "Capas del corazón y circuitos vasculares",
+                    instruction: "Caracteriza las tres capas de la pared cardíaca y la función de la circulación pulmonar y sistémica.",
+                    tutor: "Evalúa el rol del endocardio, miocardio y epicardio, y diferencia el bombeo derecho del izquierdo.",
+                    explanation: "El miocardio impulsa la sangre hacia la circulación pulmonar para oxigenarse y luego a la sistémica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["miocar", "pulmon", "sistem", "impuls", "sangre", "circul", "oxigen", "luego", "caract", "tres"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Aparato respiratorio",
+                    title: "Anatomía pulmonar, pleura y mediastino",
+                    instruction: "Identifica las tres características anatómicas propias de los pulmones y la cavidad torácica.",
+                    items: [
+                        { text: "División del pulmón derecho en tres lóbulos y del izquierdo en dos", correct: true },
+                        { text: "Presencia de la pleura rodeando los pulmones y del mediastino entre ambos", correct: true },
+                        { text: "Separación entre cavidad torácica y abdominal mediante el músculo diafragma", correct: true },
+                        { text: "Ausencia total de cartílago en las primeras once generaciones bronquiales", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca los lóbulos pulmonares, la envoltura pleural con el mediastino y el músculo diafragmático.",
+                    explanation: "Los lóbulos pulmonares, el mediastino y el diafragma organizan la mecánica respiratoria."
+                },
+                {
+                    type: 'text',
+                    badge: "Tubo digestivo",
+                    title: "Funciones del estómago, intestino delgado e hígado",
+                    instruction: "Expone el rol del quimo gástrico, las vellosidades intestinales y la bilis hepática en la digestión.",
+                    tutor: "Compara la transformación ácida en el estómago con la absorción en el yeyuno-íleon y la emulsión biliar.",
+                    explanation: "El quimo pasa al intestino donde las vellosidades absorben nutrientes asistidos por la bilis.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["quimo", "vellos", "bilis", "pasa", "intest", "absorb", "nutrie", "asisti", "expone", "gastri"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Control neurológico",
+                    title: "Sistema nervioso central y periférico",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El sistema nervioso central comprende el encéfalo y la médula espinal", color: "green" },
+                        { text: "El cerebelo se encarga únicamente de bombear sangre venosa hacia el tórax", color: "red" },
+                        { text: "Las fibras aferentes conducen impulsos sensoriales hacia el encéfalo y médula", color: "green" },
+                        { text: "El sistema nervioso periférico está completamente recubierto por tejido óseo", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la diferencia entre SNC y SNP, la función del cerebelo y la dirección de las vías aferentes.",
+                    explanation: "Distinguir el encéfalo, el cerebelo y las vías aferentes aclara la integración neural."
+                },
+                {
+                    type: 'text',
+                    badge: "Protección y excreción",
+                    title: "Sistema tegumentario, endocrino y urinario",
+                    instruction: "Sintetiza las funciones de barrera de la piel, regulación hormonal y filtración glomerular renal.",
+                    tutor: "Aborda la queratina epidérmica, la secreción glandular sanguínea y la formación de orina en las nefronas.",
+                    explanation: "La epidermis protege el exterior mientras las hormonas y las nefronas regulan el medio interno.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["epider", "hormon", "nefron", "proteg", "exteri", "mientr", "regula", "medio", "intern", "sintet"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Errores conceptuales",
+                    title: "Confusión entre médula ósea y médula espinal",
+                    instruction: "Examina por qué es incorrecto equiparar la médula ósea con la médula espinal en anatomía.",
+                    tutor: "Reflexiona sobre la función hematopoyética y adiposa frente a la conducción nerviosa vertebral.",
+                    explanation: "La médula ósea produce células sanguíneas mientras la espinal transmite impulsos nerviosos.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["osea", "espina", "impuls", "medula", "produc", "celula", "sangui", "mientr", "transm", "nervio"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Biomecánica articular",
+                    title: "Diferenciación funcional entre tendones y ligamentos",
+                    instruction: "Evalúa las consecuencias de confundir la inserción tendinosa con la estabilidad ligamentosa.",
+                    tutor: "Analiza que el tendón une músculo a hueso transmitiendo fuerza y el ligamento une huesos restringiendo excesos.",
+                    explanation: "Los tendones transmiten fuerza muscular y los ligamentos limitan el movimiento articular anormal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["tendon", "ligame", "movimi", "transm", "fuerza", "muscul", "limita", "articu", "anorma", "evalua"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Patología raquídea",
+                    title: "Desviaciones de columna y lesiones cervicales",
+                    instruction: "Distingue los tres criterios reales sobre las alteraciones vertebrales y los accidentes cervicales.",
+                    items: [
+                        { text: "Identificación radiográfica de escoliosis con un ángulo de Cobb de al menos 10 grados", correct: true },
+                        { text: "Vulnerabilidad de las regiones cervical, torácica y lumbar frente a problemas de columna", correct: true },
+                        { text: "Lesión frecuente de la primera vértebra cervical en accidentes automovilísticos", correct: true },
+                        { text: "Uso de la mano dominante del paciente como criterio para diagnosticar escoliosis", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca el ángulo de Cobb, las tres zonas más delicadas y la lesión cervical alta.",
+                    explanation: "Evaluar el ángulo de Cobb, proteger la zona cervical y descartar mitos evita errores en escoliosis."
+                },
+                {
+                    type: 'text',
+                    badge: "Fisiología gástrica",
+                    title: "Naturaleza fisiológica del esfínter esofágico inferior",
+                    instruction: "Cuestiona la idea de que el esfínter esofágico inferior posee una estructura anatómica muscular propia.",
+                    tutor: "Considera que funciona por presión elevada en reposo y se relaja ante la peristalsis o distensión.",
+                    explanation: "Al ser un esfínter fisiológico, la caída de presión favorece el reflujo hacia el esófago.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["fisiol", "presio", "refluj", "esfint", "caida", "favore", "esofag", "cuesti", "idea", "inferi"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Riesgo hipóxico",
+                    title: "Vulnerabilidad del encéfalo ante la falta de oxígeno",
+                    instruction: "Completar la frase<br><br>Aunque equivale solo al 2% del peso corporal, el encéfalo demanda el _____% de la sangre para recibir _______ y glucosa, sufriendo lesión mortal tras solo 4 a 8 _______ sin oxigenación.",
+                    blanks: ["20", "oxígeno", "minutos"],
+                    tutor: "Recuerda el porcentaje de flujo sanguíneo cerebral, el gas vital y el tiempo crítico de isquemia.",
+                    explanation: "Privar del 20% sanguíneo y del oxígeno provoca daño irreversible en pocos minutos."
+                },
+                {
+                    type: 'text',
+                    badge: "Desequilibrios hormonales",
+                    title: "Diferencias patológicas en tiroides, suprarrenal y páncreas",
+                    instruction: "Señala las causas diferenciales entre la diabetes tipo I autoinmune y la diabetes tipo 2.",
+                    tutor: "Contempla la destrucción de células beta por el sistema inmune frente a la pérdida de respuesta secretora.",
+                    explanation: "La falta de insulina por ataque autoinmune difiere de la insuficiente secreción en la tipo 2.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["insuli", "autoin", "secrec", "falta", "ataque", "difier", "insufi", "tipo", "senala", "causas"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Disfunciones endocrinas",
+                    title: "Alteraciones tiroideas, suprarrenales y neurohipofisarias",
+                    instruction: "Reconoce las tres asociaciones correctas entre glándula alterada y cuadro clínico resultante.",
+                    items: [
+                        { text: "Deficiencia tiroidea en adultos causante de mixedema con lentitud física y mental", correct: true },
+                        { text: "Actividad excesiva de corteza suprarrenal asociada al síndrome de Cushing y virilismo", correct: true },
+                        { text: "Déficit de vasopresina u hormona antidiurética causante de diabetes insípida central", correct: true },
+                        { text: "Disminución de la corteza suprarrenal como causa directa del gigantismo en lactantes", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica el mixedema tiroideo, el Cushing suprarrenal y la diabetes insípida por déficit de ADH.",
+                    explanation: "Vincular el mixedema, el síndrome de Cushing y el déficit de vasopresina ordena la endocrinología."
+                },
+                {
+                    type: 'text',
+                    badge: "Fallo de barrera",
+                    title: "Vulnerabilidad del sistema nervioso periférico y la piel",
+                    instruction: "Analiza por qué el sistema nervioso periférico está más expuesto a traumas que el sistema central.",
+                    tutor: "Aborda la ausencia de protección ósea craneal o vertebral alrededor de los nervios periféricos.",
+                    explanation: "El sistema periférico carece de cubierta ósea, quedando expuesto a golpes y toxinas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["perife", "osea", "toxina", "sistem", "carece", "cubier", "quedan", "expues", "golpes", "analiz"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Mitos articulares y óseos",
+                    title: "Falsas creencias sobre articulaciones y esqueleto",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El cartílago articular carece de vasos sanguíneos y se nutre mediante el líquido sinovial", color: "green" },
+                        { text: "El cúbito se articula directamente con todos los huesos carpianos de la muñeca", color: "red" },
+                        { text: "La deshidratación perjudica los cartílagos articulares aumentando el riesgo de lesión", color: "green" },
+                        { text: "Las vértebras del sacro y del cóccix están separadas por discos intervertebrales móviles", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la nutrición avascular del cartílago, el ligamento triangular del cúbito y la fusión sacrococcígea.",
+                    explanation: "Hidratar el cartílago, recordar la fusión sacra y el rol del cúbito evita errores anatómicos."
+                },
+                {
+                    type: 'text',
+                    badge: "Hemodinámica vascular",
+                    title: "Diferencias estructurales entre arterias y venas",
+                    instruction: "Juzga por qué las paredes venosas son más delgadas y menos elásticas que las paredes arteriales.",
+                    tutor: "Reflexiona sobre las condiciones hemodinámicas de baja presión y menor velocidad del retorno venoso.",
+                    explanation: "Las venas soportan menor presión sanguínea que las arterias y presentan paredes delgadas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["venas", "presio", "delgad", "soport", "menor", "sangui", "arteri", "presen", "parede", "juzga"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Lesión deportiva",
+                    title: "Abordaje anatómico de un esguince en tobillo",
+                    instruction: "Resuelve qué estructuras fibrosas del tobillo absorben el sobreestiramiento al torcer el pie.",
+                    tutor: "Orienta la identificación de los ligamentos que unen tibia, peroné, astrágalo y calcáneo.",
+                    explanation: "Evaluar los ligamentos que conectan astrágalo y calcáneo explica el dolor en el esguince.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["ligame", "astrag", "calcan", "evalua", "conect", "explic", "dolor", "esguin", "resuel", "estruc"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Cuidado del adulto mayor",
+                    title: "Prevención del desgaste de cartílago articular",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "A partir de los 60 años aumenta la propensión a sufrir deterioro en cartílagos articulares", color: "green" },
+                        { text: "Suspender el consumo de agua mejora la amortiguación y evita el roce entre los huesos", color: "red" },
+                        { text: "El cartílago disipa fuerzas de impacto evitando que se dañen los extremos óseos rígidos", color: "green" },
+                        { text: "La membrana sinovial absorbe el cartílago sano hasta eliminarlo por completo", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma el efecto amortiguador del cartílago y la importancia de la hidratación en mayores de 60 años.",
+                    explanation: "Proteger el cartílago mediante hidratación reduce el desgaste en personas mayores."
+                },
+                {
+                    type: 'text',
+                    badge: "Evaluación postural",
+                    title: "Diferenciación anatómica en la pelvis femenina y tórax gestante",
+                    instruction: "Precisa cómo se adaptan las costillas flotantes y la pelvis ósea femenina durante la gestación y parto.",
+                    tutor: "Abarca la falta de unión esternal del último par costal y la mayor anchura de la pelvis menor femenina.",
+                    explanation: "Las costillas flotantes permiten expandirse mientras la pelvis ancha facilita el parto.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["flotan", "pelvis", "parto", "costil", "permit", "expand", "mientr", "ancha", "facili", "precis"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Caso en masoterapia",
+                    title: "Reconocimiento de reparos óseos en tórax y cuello",
+                    instruction: "Puntualiza las tres referencias anatómicas palpables al explorar la región cervical posterior y el esternón.",
+                    items: [
+                        { text: "Prominencia de la séptima vértebra cervical en la parte alta de la espalda", correct: true },
+                        { text: "Escotadura yugular palpable en el borde libre superior debajo del cuello", correct: true },
+                        { text: "Ángulo de Louis formado entre el manubrio y el cuerpo a la altura de la segunda costilla", correct: true },
+                        { text: "Primera vértebra cervical accesible fácilmente por palpación externa profunda", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la séptima cervical prominente, la escotadura yugular y el ángulo de Louis.",
+                    explanation: "Palpar la séptima cervical, la escotadura yugular y el ángulo de Louis ubica al terapeuta."
+                },
+                {
+                    type: 'text',
+                    badge: "Manejo de trauma",
+                    title: "Riesgo neurológico tras choque vehicular cervical",
+                    instruction: "Dictamina qué funciones y vértebras deben inmovilizarse tras un impacto cervical en accidente.",
+                    tutor: "Contempla el rol de C1 y C2 en el movimiento cefálico y el resguardo de la médula espinal.",
+                    explanation: "Proteger las vértebras cervicales mediante inmovilización evita daños en la médula espinal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["cervic", "medula", "inmovi", "proteg", "verteb", "median", "evita", "danos", "espina", "dictam"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Consulta digestiva",
+                    title: "Paciente con extirpación o disfunción vesicular",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El hígado produce hasta un litro de bilis diaria para emulsionar grasas en el duodeno", color: "green" },
+                        { text: "La vesícula biliar fabrica enzimas que digieren proteínas dentro del estómago", color: "red" },
+                        { text: "La vesícula almacena unos 50 ml de bilis listos para liberarse tras una comida", color: "green" },
+                        { text: "La bilis pasa directamente del páncreas hacia el colon ascendente sin tocar el duodeno", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa quién produce la bilis (hígado), quién la almacena (vesícula) y dónde se vierte (duodeno).",
+                    explanation: "El hígado fabrica bilis que se almacena en la vesícula y actúa en el duodeno."
+                },
+                {
+                    type: 'text',
+                    badge: "Control de esfínteres",
+                    title: "Regulación de la micción en adulto sano",
+                    instruction: "Prioriza la explicación de cómo actúan los receptores vesicales y los esfínteres uretrales al orinar.",
+                    tutor: "Evalúa el estiramiento de la pared vesical, el músculo detrusor y el control voluntario del esfínter externo.",
+                    explanation: "Al llenarse la vejiga, el músculo detrusor y el esfínter externo voluntario regulan la micción.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["vejiga", "detrus", "volunt", "llenar", "muscul", "esfint", "extern", "regula", "miccio", "priori"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Respuesta al esfuerzo",
+                    title: "Integración cardiorrespiratoria y vascular en ejercicio",
+                    instruction: "Determina los tres mecanismos fisiológicos que ajustan el flujo sanguíneo y linfático durante la actividad.",
+                    items: [
+                        { text: "Vasoconstricción y vasodilatación en arterias musculares para regular el flujo regional", correct: true },
+                        { text: "Contracción de los músculos esqueléticos que impulsa el avance de la linfa", correct: true },
+                        { text: "Bombeo coordinado de ventrículos cardíacos que impulsa sangre hacia las arterias", correct: true },
+                        { text: "Cierre permanente de todas las anastomosis arteriales durante la actividad física", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca el tono de arterias musculares, la bomba muscular linfática y la sístole ventricular.",
+                    explanation: "La vasodilatación arterial, el impulso de la linfa y los ventrículos sostienen el esfuerzo."
+                },
+                {
+                    type: 'text',
+                    badge: "Remodelación ósea",
+                    title: "Adaptación del esqueleto al levantamiento de pesas",
+                    instruction: "Establece cómo responde el tejido óseo de un atleta sometido a sobrecarga mecánica constante.",
+                    tutor: "Explica la capacidad del hueso para engrosarse y fortalecerse en zonas de tracción muscular intensa.",
+                    explanation: "El tejido óseo realiza remodelación aumentando su densidad ante el esfuerzo sostenido.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["remode", "densid", "esfuer", "tejido", "oseo", "realiz", "aument", "ante", "sosten", "establ"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Cuidado cutáneo",
+                    title: "Protección de la epidermis frente a agentes externos",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El sebo de las glándulas sebáceas aporta propiedades antibióticas y repelencia al agua", color: "green" },
+                        { text: "La epidermis posee un grosor idéntico de 5 mm tanto en párpados como en plantas", color: "red" },
+                        { text: "La queratina acumulada en las células superficiales resiste ataques de sustancias químicas", color: "green" },
+                        { text: "La grasa subcutánea ubicada bajo la dermis carece de función aislante térmica", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera el rol protector del sebo, la queratina epidérmica y el grosor variable de la piel.",
+                    explanation: "El sebo, la queratina y la grasa subcutánea forman una barrera protectora integral."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Exploración de muñeca y mano",
+                    title: "Identificación de los huesos del carpo, metacarpo y dedos",
+                    instruction: "Coordina los tres pasos para diferenciar y contabilizar las 27 piezas óseas de la mano en práctica.",
+                    items: [
+                        { text: "Ubicar los ocho huesos carpianos dispuestos en dos hileras de cuatro en la muñeca", correct: true },
+                        { text: "Palpar los cinco huesos metacarpianos que conforman la estructura de la palma", correct: true },
+                        { text: "Contar catorce falanges reconociendo que el pulgar carece de falange media", correct: true },
+                        { text: "Buscar una tercera falange media en el dedo pulgar para completar quince falanges", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona los 8 carpianos, los 5 metacarpianos y las 14 falanges con el detalle del pulgar.",
+                    explanation: "Ordenar carpianos, metacarpianos y falanges completa la anatomía topográfica manual."
+                },
+                {
+                    type: 'text',
+                    badge: "Topografía del pie",
+                    title: "Palpación de las tres divisiones óseas del pie",
+                    instruction: "Instruye la secuencia de localización desde el calcáneo y astrágalo hasta los metatarsianos y dedos.",
+                    tutor: "Detalla el paso del retropié (astrágalo-calcáneo) a la parte media (cuboides, escafoides, cuñas) y antepié.",
+                    explanation: "Recorrer el retropié palpando el calcáneo y los huesos del tarso guía la evaluación podal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["retrop", "tarso", "calcan", "recorr", "palpan", "huesos", "guia", "evalua", "podal", "instru"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Fisiología renal práctica",
+                    title: "Secuencia de producción de orina en la nefrona",
+                    instruction: "Completar la frase<br><br>En la nefrona, la sangre ingresa al _________ donde se filtra hacia la cápsula de Bowman, luego reabsorbe glucosa y agua en el túbulo proximal y concentra el líquido en el asa de _____ antes de llegar al conducto ________.",
+                    blanks: ["glomérulo", "Henle", "colector"],
+                    tutor: "Recuerda las tres estructuras clave de la nefrona: red capilar inicial, asa tubular y conducto final.",
+                    explanation: "Seguir el trayecto por el glomérulo, el asa de Henle y el conducto colector explica la homeostasis."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Topografía pélvica",
+                    title: "Delimitación entre pelvis mayor y pelvis menor",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Cada hueso coxal se forma por la fusión de tres elementos: ilion, isquion y pubis", color: "green" },
+                        { text: "La pelvis mayor contiene únicamente al encéfalo y los lóbulos pulmonares inferiores", color: "red" },
+                        { text: "La pelvis menor aloja la vejiga urinaria, órganos genitales y porción terminal digestiva", color: "green" },
+                        { text: "La pelvis masculina es mucho más ancha y baja que la pelvis ósea femenina", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los tres huesos del coxal y el contenido visceral de la pelvis verdadera.",
+                    explanation: "Identificar ilion, isquion y pubis permite ubicar las vísceras de la pelvis menor."
+                },
+                {
+                    type: 'text',
+                    badge: "Evaluación de tórax",
+                    title: "Reconocimiento de costillas verdaderas, falsas y flotantes",
+                    instruction: "Prescribe la técnica de conteo costal desde la primera costilla clavicular hasta el reborde inferior.",
+                    tutor: "Abarca los siete pares unidos directo al esternón, los pares falsos por cartílago común y los pares libres.",
+                    explanation: "Contar las costillas verdaderas, seguir sus cartílagos y ubicar las flotantes ordena el tórax.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["verdad", "cartil", "flotan", "contar", "costil", "seguir", "ubicar", "ordena", "torax", "prescr"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Exploración craneal",
+                    title: "Localización de lóbulos cerebrales y articulación mandibular",
+                    instruction: "Compila los tres pasos para relacionar los huesos de la bóveda craneal con las áreas del cerebro.",
+                    items: [
+                        { text: "Identificar las suturas fibrosas que unen los ocho huesos craneales y catorce faciales", correct: true },
+                        { text: "Ubicar los cuatro lóbulos cerebrales principales: frontal, parietal, occipital y temporal", correct: true },
+                        { text: "Palpar las articulaciones temporomandibulares donde se mueve el maxilar inferior", correct: true },
+                        { text: "Movilizar libremente las suturas craneales como si fueran articulaciones sinoviales", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca las suturas inmóviles, los cuatro lóbulos cerebrales y la articulación móvil mandibular.",
+                    explanation: "Reconocer suturas, proyectar los lóbulos y palpar la mandíbula integra cabeza y encéfalo."
+                },
+                {
+                    type: 'text',
+                    badge: "Trazado digestivo",
+                    title: "Seguimiento anatómico del intestino grueso",
+                    instruction: "Guía el recorrido manual sobre la pared abdominal siguiendo la dirección del colon desde el ciego al recto.",
+                    tutor: "Ordena el sentido horario abdominal: válvula ileocecal, colon ascendente, transverso, descendente y recto.",
+                    explanation: "Trazar desde el ciego hacia el colon ascendente y descendente respeta el tránsito colónico.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["ciego", "ascend", "descen", "trazar", "colon", "respet", "transi", "coloni", "guia", "recorr"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Valoración cardíaca",
+                    title: "Ubicación topográfica de la silueta cardíaca",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El corazón se ubica en el mediastino medio entre el segundo y quinto espacio intercostal izquierdo", color: "green" },
+                        { text: "Dos tercios del corazón se orientan hacia la derecha del plano medio corporal", color: "red" },
+                        { text: "La válvula tricúspide separa la aurícula derecha del ventrículo derecho", color: "green" },
+                        { text: "Las arterias coronarias nacen en la porción distal de las venas cavas inferiores", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera la orientación oblicua izquierda del corazón y la anatomía de sus válvulas e irrigación.",
+                    explanation: "Ubicar el corazón en el mediastino, su inclinación izquierda y la válvula tricúspide guía el examen."
+                },
+                {
+                    type: 'text',
+                    badge: "Exploración glandular",
+                    title: "Localización cervical de tiroides y paratiroides",
+                    instruction: "Desglosa las referencias anatómicas para ubicar la glándula tiroides en la cara anterior del cuello.",
+                    tutor: "Enseña a tomar como referencia el cartílago cricoideo anterior y la posición posterior de las cuatro paratiroides.",
+                    explanation: "Ubicar el cartílago cricoideo permite delimitar la tiroides y proyectar las paratiroides.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["tiroid", "cricoi", "parati", "ubicar", "cartil", "permit", "delimi", "proyec", "desglo", "refere"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cierre de evaluación",
+                    title: "Integración de ficha topográfica y sistémica en masoterapia",
+                    instruction: "Reúne las tres acciones finales para documentar los hallazgos anatómicos del usuario en la ficha.",
+                    items: [
+                        { text: "Registrar el estado de movilidad de las articulaciones diartrodiales y tono muscular", correct: true },
+                        { text: "Anotar cualquier desviación postural observada en las curvaturas de la columna vertebral", correct: true },
+                        { text: "Verificar la integridad cutánea de epidermis y zonas de sobrecarga antes de aplicar técnicas", correct: true },
+                        { text: "Omitir el registro de antecedentes óseos o vasculares en la historia del alumno", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa el registro de movilidad articular, las curvaturas raquídeas y la inspección de la piel.",
+                    explanation: "Documentar movilidad, curvaturas vertebrales e integridad de la epidermis cierra la valoración."
+                }
+            ]
+        };
 
-    // ===================== SÍNTESIS =====================
-    sintesis: [
-        {
-            type: 'text',
-            badge: 'Anatomía',
-            title: 'Concepto general',
-            instruction: 'Explica qué se entiende por anatomía.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('anatom') || v.includes('ciencia')) c++;
-                if (v.includes('estudia') || v.includes('estructura')) c++;
-                if (v.includes('cuerpo') || v.includes('humano') || v.includes('partes')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en la forma y organización del cuerpo.',
-            explanation: 'La anatomía es la ciencia que estudia la estructura y organización del cuerpo humano, describiendo la forma, ubicación y relación de sus diferentes partes.'
-        },
-        {
-            type: 'text',
-            badge: 'Estudio del cuerpo',
-            title: 'Importancia de la anatomía',
-            instruction: 'Explica por qué es importante el conocimiento anatómico en prácticas corporales y terapéuticas.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('conocimiento')) c++;
-                if (v.includes('importante') || v.includes('permite')) c++;
-                if (v.includes('comprender') || v.includes('aplicar') || v.includes('corporales')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en cuidado y prevención.',
-            explanation: 'El conocimiento anatómico es importante porque permite comprender la estructura del cuerpo, aplicar técnicas de manera segura y evitar lesiones durante prácticas corporales y terapéuticas.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Ramas de la anatomía',
-            title: 'Clasificación básica',
-            instruction: 'Marcá las ramas de la anatomía.',
-            items: [
-                { text: 'Anatomía descriptiva', correct: true },
-                { text: 'Anatomía topográfica', correct: true },
-                { text: 'Anatomía funcional', correct: true },
-                { text: 'Anatomía imaginaria', correct: false }
-            ],
-            tutor: 'Pensá en las clasificaciones reales del estudio anatómico.',
-            explanation: 'La anatomía se divide en distintas ramas que permiten un estudio más detallado del cuerpo humano.'
-        },
-        {
-            type: 'text',
-            badge: 'Planos corporales',
-            title: 'Definición',
-            instruction: 'Describí qué son los planos anatómicos.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('planos') || v.includes('referencias')) c++;
-                if (v.includes('imaginarias') || v.includes('dividen')) c++;
-                if (v.includes('cuerpo') || v.includes('humano') || v.includes('facilitar') || v.includes('estructuras')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en cortes imaginarios del cuerpo.',
-            explanation: 'Los planos anatómicos son referencias imaginarias que dividen el cuerpo humano para facilitar la descripción y el estudio de la ubicación de sus estructuras.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Conceptos anatómicos',
-    title: 'Completar ideas',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. La anatomía estudia la __________ del cuerpo humano.<br>' +
-        '2. Los planos anatómicos sirven como __________ de referencia.<br>',
-    blanks: ['estructura', 'sistemas'],
-    tutor: 'Pensá en estudio y organización.',
-    explanation: 'El uso de conceptos anatómicos permite describir el cuerpo de forma clara y ordenada.'
-},
-        {
-            type: 'text',
-            badge: 'Posición anatómica',
-            title: 'Descripción',
-            instruction: 'Explica qué se entiende por posición anatómica.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('posici') || v.includes('postura')) &&
-                    (v.includes('referencia') || v.includes('cuerpo') || v.includes('humano') || v.includes('estructuras'))
-                );
-            },
-            tutor: 'Pensá en postura estándar.',
-            explanation: 'La posición anatómica es la postura de referencia del cuerpo humano, de pie, con la mirada al frente, brazos a los lados y palmas hacia adelante, utilizada para describir la ubicación de las estructuras.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Organización del cuerpo',
-            title: 'Niveles estructurales',
-            instruction: 'Seleccioná los niveles de organización del cuerpo humano.',
-            items: [
-                { text: 'Células', correct: true },
-                { text: 'Órganos', correct: true },
-                { text: 'Energías', correct: false },
-                { text: 'Sistemas', correct: true },
-                { text: 'Tejidos', correct: true }
-            ],
-            tutor: 'Pensá en estructura biológica.',
-            explanation: 'El cuerpo humano se organiza en distintos niveles estructurales que trabajan de forma integrada.'
-        },
-        {
-            type: 'text',
-            badge: 'Terminología anatómica',
-            title: 'Uso del lenguaje técnico',
-            instruction: 'Explica por qué se utiliza terminología anatómica específica.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('terminolog') || v.includes('utiliza') || v.includes('describir')) c++;
-                if (v.includes('cuerpo') || v.includes('precisa') || v.includes('evitar') || v.includes('confusiones')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en claridad y universalidad.',
-            explanation: 'La terminología anatómica se utiliza para describir el cuerpo de manera precisa y evitar confusiones, facilitando la comunicación clara entre profesionales.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Conceptos básicos',
-            title: 'Anatomía',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La posición anatómica es variable según la persona', color: 'red' },
-                { text: 'La anatomía estudia la estructura del cuerpo', color: 'green' },
-                { text: 'Los planos anatómicos facilitan la descripción corporal', color: 'green' }
-            ],
-            tutor: 'Las referencias permiten comprender el cuerpo.',
-            explanation: 'La anatomía utiliza conceptos estandarizados para estudiar y describir el cuerpo humano.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis inicial',
-            title: 'Nociones básicas de anatomía',
-            instruction: 'Integra los conceptos principales de la anatomía en un breve texto.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anato') || v.includes('estudia')) &&
-                    (v.includes('estructura') || v.includes('cuerpo') || v.includes('partes'))
-                );
-            },
-            tutor: 'Pensá en definición y utilidad.',
-            explanation: 'La anatomía estudia la estructura y organización del cuerpo humano, utilizando planos, posiciones y terminología específica que permiten describir sus partes de manera clara y precisa.'
-        }
-    ],
-
-    // ===================== ANÁLISIS =====================
-    analisis: [
-        {
-            type: 'text',
-            badge: 'Anatomía',
-            title: 'Análisis del concepto',
-            instruction: 'Analizá por qué la anatomía es una ciencia fundamental para el estudio del cuerpo humano.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anatom') || v.includes('fundamental')) &&
-                    (v.includes('permite') || v.includes('comprender') || v.includes('estructura') || v.includes('base') || v.includes('corporales'))
-                );
-            },
-            tutor: 'Pensá en comprensión y estudio del cuerpo.',
-            explanation: 'La anatomía es fundamental porque permite comprender la estructura y organización del cuerpo humano, sirviendo como base para interpretar su funcionamiento y para aplicar prácticas corporales y terapéuticas de forma segura.'
-        },
-        {
-            type: 'text',
-            badge: 'Conocimiento anatómico',
-            title: 'Importancia práctica',
-            instruction: 'Analizá la importancia del conocimiento anatómico en actividades terapéuticas y de cuidado corporal.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('conocimiento') || v.includes('anat') || v.includes('importante')) &&
-                    v.includes('identificar') &&
-                    (v.includes('respetar') || v.includes('corporales') || v.includes('lesiones'))
-                );
-            },
-            tutor: 'Pensá en evitar riesgos.',
-            explanation: 'El conocimiento anatómico es importante porque permite identificar estructuras, respetar límites corporales y prevenir lesiones durante actividades terapéuticas y de cuidado corporal.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Consecuencias',
-            title: 'Falta de conocimientos',
-            instruction: 'Marcá las posibles consecuencias de no contar con conocimientos anatómicos básicos.',
-            items: [
-                { text: 'Riesgo de lesiones', correct: true },
-                { text: 'Aplicación insegura de técnicas', correct: true },
-                { text: 'Errores en la localización de estructuras', correct: true },
-                { text: 'Mejor comprensión del cuerpo', correct: false }
-            ],
-            tutor: 'Pensá en seguridad corporal.',
-            explanation: 'La falta de conocimientos anatómicos aumenta el riesgo y reduce la calidad de la práctica.'
-        },
-        {
-            type: 'text',
-            badge: 'Planos anatómicos',
-            title: 'Análisis funcional',
-            instruction: 'Analizá por qué los planos anatómicos son necesarios para describir el cuerpo humano.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('planos') || v.includes('necesarios')) &&
-                    (v.includes('brindan') || v.includes('referencias')) &&
-                    (v.includes('describir') || v.includes('estructuras') || v.includes('ordenada'))
-                );
-            },
-            tutor: 'Pensá en orden y ubicación.',
-            explanation: 'Los planos anatómicos son necesarios porque brindan referencias claras que permiten describir la ubicación y relación entre las distintas estructuras del cuerpo humano de manera ordenada y precisa.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Análisis conceptual',
-    title: 'Completar ideas',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. Los planos anatómicos facilitan la __________ de las estructuras corporales.<br>' +
-        '2. La anatomía utiliza un lenguaje __________ para evitar confusiones.<br>',
-    blanks: ['ubicaci', 'técnico'],
-    tutor: 'Pensá en precisión y referencia.',
-    explanation: 'El uso de planos y lenguaje técnico permite una descripción clara y universal del cuerpo humano.'
-},
-        {
-            type: 'text',
-            badge: 'Posición anatómica',
-            title: 'Análisis crítico',
-            instruction: 'Analizá por qué la posición anatómica es una referencia fija y no variable.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('posici') || v.includes('referencia')) &&
-                    (v.includes('fija') || v.includes('describir') || v.includes('cuerpo') || v.includes('estandar') || v.includes('profesionales'))
-                );
-            },
-            tutor: 'Pensá en lenguaje común.',
-            explanation: 'La posición anatómica es una referencia fija porque permite describir el cuerpo de manera estandarizada, evitando interpretaciones subjetivas y facilitando la comunicación entre profesionales.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Organización corporal',
-            title: 'Integración de niveles',
-            instruction: 'Seleccioná los niveles que se integran para el funcionamiento del cuerpo humano.',
-            items: [
-                { text: 'Mecánicos', correct: true },
-                { text: 'Fisiológicos', correct: true },
-                { text: 'Químicos externos', correct: false },
-                { text: 'Psicológicos', correct: true }
-            ],
-            tutor: 'Pensá en estructura biológica.',
-            explanation: 'El cuerpo humano funciona gracias a la integración de distintos niveles estructurales.'
-        },
-        {
-            type: 'text',
-            badge: 'Terminología anatómica',
-            title: 'Análisis del lenguaje',
-            instruction: 'Analizá por qué la terminología anatómica es esencial en el estudio del cuerpo humano.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('esencial') || v.includes('permite') || v.includes('comunica')) &&
-                    (v.includes('precisa') || v.includes('universal') || v.includes('reduciendo') || v.includes('corporales'))
-                );
-            },
-            tutor: 'Pensá en evitar errores.',
-            explanation: 'La terminología anatómica es esencial porque permite una comunicación precisa y universal, reduciendo errores en la descripción y comprensión de las estructuras corporales.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Juicio crítico',
-            title: 'Conceptos anatómicos',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La anatomía estudia la función del cuerpo humano', color: 'red' },
-                { text: 'La posición anatómica es una referencia estándar', color: 'green' },
-                { text: 'El lenguaje anatómico evita confusiones', color: 'green' }
-            ],
-            tutor: 'Las referencias claras ordenan el conocimiento.',
-            explanation: 'La anatomía se centra en la estructura y utiliza referencias estandarizadas.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis crítica',
-            title: 'Importancia del análisis anatómico',
-            instruction: 'Fundamenta por qué el análisis crítico es clave en el estudio de la anatomía.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anato') || v.includes('comprender')) &&
-                    (v.includes('estructura') || v.includes('profunda') || v.includes('conocimiento'))
-                );
-            },
-            tutor: 'Pensá en aprender para aplicar.',
-            explanation: 'El análisis crítico en anatomía permite comprender la estructura corporal de forma profunda y aplicar ese conocimiento de manera segura y responsable en distintas prácticas profesionales.'
-        }
-    ],
-
-    // ===================== ESCENARIOS =====================
-    escenarios: [
-        {
-            type: 'text',
-            badge: 'Escenario educativo',
-            title: 'Uso de referencias anatómicas',
-            instruction: 'Describí la situación y explica por qué es necesario utilizar planos y posición anatómica para ubicar estructuras del cuerpo.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('planos') ||
-                    (
-                        (v.includes('uso') || v.includes('posici') || v.includes('permite')) &&
-                        (v.includes('estructuras') || v.includes('ubicar') || v.includes('cuerpo')) &&
-                        (v.includes('uniforme') || v.includes('evitando') || v.includes('confusiones') || v.includes('estudian'))
-                    )
-                );
-            },
-            tutor: 'Pensá en claridad y comunicación.',
-            explanation: 'El uso de planos y de la posición anatómica permite ubicar estructuras del cuerpo de forma clara y uniforme, evitando confusiones y facilitando la comunicación precisa entre quienes estudian o trabajan con el cuerpo humano.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Análisis del escenario',
-            title: 'Referencias corporales',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Los planos anatómicos ayudan a describir la ubicación corporal', color: 'green' },
-                { text: 'La posición anatómica cambia según la postura habitual', color: 'red' },
-                { text: 'Las referencias anatómicas evitan interpretaciones subjetivas', color: 'green' }
-            ],
-            tutor: 'Las referencias ordenan el estudio del cuerpo.',
-            explanation: 'Las referencias anatómicas permiten describir el cuerpo de forma precisa y estandarizada.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario formativo',
-            title: 'Localización incorrecta',
-            instruction: 'Analizá la situación y explicá las consecuencias de no utilizar terminología anatómica correcta.<br>Un estudiante describe una estructura usando términos coloquiales y genera confusión en el grupo.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('uso') || v.includes('termi')) &&
-                    (v.includes('incorrectos') || v.includes('genera') || v.includes('corporales'))
-                );
-            },
-            tutor: 'Pensá en comunicación profesional.',
-            explanation: 'El uso de términos incorrectos genera confusión, errores de interpretación y dificulta la comprensión precisa de la ubicación y relación entre estructuras corporales.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Lectura del caso',
-            title: 'Errores identificados',
-            instruction: 'Marcá los errores presentes en la situación planteada.',
-            items: [
-                { text: 'Uso de lenguaje no técnico', correct: true },
-                { text: 'Comunicación clara y precisa', correct: false },
-                { text: 'Falta de referencia anatómica', correct: true },
-                { text: 'Confusión en la localización', correct: true }
-            ],
-            tutor: 'Pensá en precisión conceptual.',
-            explanation: 'La terminología anatómica es esencial para evitar errores y confusiones.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario práctico',
-            title: 'Aplicación del conocimiento',
-            instruction: 'Explica por qué conocer los niveles de organización del cuerpo es importante en prácticas corporales.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('Conocer') || v.includes('niveles') || v.includes('permite')) &&
-                    (v.includes('comprender') || v.includes('integran') || v.includes('cuerpo'))
-                );
-            },
-            tutor: 'Pensá en integración corporal.',
-            explanation: 'Conocer los niveles de organización permite comprender cómo se integran las estructuras del cuerpo y aplicar prácticas corporales de forma respetuosa y segura.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Evaluación del escenario',
-            title: 'Organización corporal',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El cuerpo humano funciona como un conjunto integrado', color: 'green' },
-                { text: 'Los órganos actúan de forma aislada', color: 'red' },
-                { text: 'Los sistemas dependen de la integración de órganos', color: 'green' }
-            ],
-            tutor: 'El cuerpo funciona como un todo.',
-            explanation: 'La integración de niveles estructurales permite el funcionamiento corporal.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario de aprendizaje',
-            title: 'Uso de planos',
-            instruction: 'Analizá cómo el uso de planos anatómicos facilita el estudio de movimientos y estructuras.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('planos') || v.includes('anat')) &&
-                    (v.includes('facilitan') || v.includes('estudio') || v.includes('cuerpo') || v.includes('orienta'))
-                );
-            },
-            tutor: 'Pensá en orientación espacial.',
-            explanation: 'Los planos anatómicos facilitan el estudio del cuerpo al permitir describir movimientos y estructuras en relación con cortes imaginarios que ordenan la orientación espacial.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Herramientas de estudio',
-            title: 'Recursos anatómicos',
-            instruction: 'Seleccioná los recursos que facilitan el estudio anatómico.',
-            items: [
-                { text: 'Planos anatómicos', correct: true },
-                { text: 'Referencias aleatorias', correct: false },
-                { text: 'Terminología específica', correct: true },
-                { text: 'Posición anatómica', correct: true }
-            ],
-            tutor: 'Pensá en orden y claridad.',
-            explanation: 'El uso de recursos anatómicos estandarizados facilita el aprendizaje y la comprensión.'
-        },
-        {
-            type: 'text',
-            badge: 'Integración del escenario',
-            title: 'Comunicación anatómica',
-            instruction: 'Explica por qué la comunicación precisa es clave en el estudio del cuerpo humano.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('comunica') || v.includes('precisa')) &&
-                    (v.includes('compartir') || v.includes('informac') || v.includes('clara')) &&
-                    (v.includes('humano') || v.includes('seguro') || v.includes('aprendizaje'))
-                );
-            },
-            tutor: 'Pensá en trabajo en equipo.',
-            explanation: 'La comunicación precisa permite compartir información clara, evitar errores y favorecer un aprendizaje conjunto y seguro del cuerpo humano.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Cierre del bloque',
-            title: 'Escenarios anatómicos',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La terminología anatómica mejora la comprensión', color: 'green' },
-                { text: 'El uso de planos facilita la descripción corporal', color: 'green' },
-                { text: 'Las referencias anatómicas son opcionales', color: 'red' }
-            ],
-            tutor: 'Nombrar bien es comprender mejor.',
-            explanation: 'Los escenarios muestran la importancia de utilizar referencias y lenguaje anatómico preciso.'
-        }
-    ],
-
-    // ===================== PRÁCTICA =====================
-    practica: [
-        {
-            type: 'checklist',
-            badge: 'Práctica anatómica',
-            title: 'Acciones iniciales',
-            instruction: 'Marcá las acciones necesarias para estudiar correctamente una estructura anatómica.',
-            items: [
-                { text: 'Describir la estructura sin referencias', correct: false },
-                { text: 'Ubicar el cuerpo en posición anatómica', correct: true },
-                { text: 'Identificar el plano de referencia', correct: true },
-                { text: 'Utilizar terminología anatómica', correct: true }
-            ],
-            tutor: 'Pensá en orden y claridad.',
-            explanation: 'El estudio anatómico requiere referencias claras y lenguaje preciso.'
-        },
-        {
-            type: 'text',
-            badge: 'Aplicación práctica',
-            title: 'Uso de referencias',
-            instruction: 'Explica cómo se aplican los planos anatómicos en el estudio del cuerpo humano.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('planos') || v.includes('aplican') || v.includes('referencias') || v.includes('imaginarias')) &&
-                    (v.includes('permiten') || v.includes('ubica') || v.includes('estructuras') || v.includes('estudio'))
-                );
-            },
-            tutor: 'Pensá en cortes imaginarios.',
-            explanation: 'Los planos anatómicos se aplican como referencias imaginarias que permiten describir la ubicación y relación de las estructuras corporales, facilitando su estudio ordenado.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Práctica guiada',
-    title: 'Completar conceptos',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. La posición anatómica permite una __________ estandarizada del cuerpo.<br>' +
-        '2. El uso de planos facilita la __________ de las estructuras.<br>',
-    blanks: ['descripc', 'ubicación'],
-    tutor: 'Pensá en referencia y orden.',
-    explanation: 'Las referencias anatómicas permiten describir el cuerpo de forma clara y uniforme.'
-},
-        {
-            type: 'traffic',
-            badge: 'Evaluación práctica',
-            title: 'Uso correcto de conceptos',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La posición anatómica es una referencia fija', color: 'green' },
-                { text: 'Los planos anatómicos son opcionales', color: 'red' },
-                { text: 'La terminología anatómica evita confusiones', color: 'green' }
-            ],
-            tutor: 'Las referencias ordenan el estudio.',
-            explanation: 'El uso correcto de referencias anatómicas es fundamental para el aprendizaje.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica reflexiva',
-            title: 'Importancia del lenguaje',
-            instruction: 'Explica por qué el lenguaje anatómico es esencial en prácticas educativas y corporales.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('lenguaje') || v.includes('esencial')) &&
-                    (v.includes('describir') || v.includes('estructuras') || v.includes('precisa') || v.includes('interpretaciones'))
-                );
-            },
-            tutor: 'Pensá en evitar errores.',
-            explanation: 'El lenguaje anatómico es esencial porque permite describir estructuras de manera precisa, evitar interpretaciones erróneas y facilitar la comunicación clara entre quienes estudian o trabajan con el cuerpo humano.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Buenas prácticas',
-            title: 'Estudio anatómico',
-            instruction: 'Seleccioná las prácticas adecuadas al estudiar anatomía.',
-            items: [
-                { text: 'Usar terminología específica', correct: true },
-                { text: 'Describir estructuras con términos coloquiales', correct: false },
-                { text: 'Identificar planos y referencias', correct: true },
-                { text: 'Ignorar la posición anatómica', correct: false }
-            ],
-            tutor: 'Pensá en precisión.',
-            explanation: 'La correcta práctica anatómica se basa en referencias claras y lenguaje técnico.'
-        },
-        {
-            type: 'text',
-            badge: 'Aplicación del conocimiento',
-            title: 'Integración anatómica',
-            instruction: 'Analizá cómo se integran planos, posición y terminología en el estudio del cuerpo humano.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('integraci') || v.includes('planos') || v.includes('posici')) &&
-                    (v.includes('estudiar') || v.includes('cuerpo') || v.includes('organizada') || v.includes('aprendizaje'))
-                );
-            },
-            tutor: 'Pensá en conjunto.',
-            explanation: 'La integración de planos, posición anatómica y terminología permite estudiar el cuerpo de manera organizada, precisa y comprensible, favoreciendo el aprendizaje y la aplicación práctica.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Evaluación de la práctica',
-            title: 'Estudio anatómico',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Las referencias anatómicas facilitan el aprendizaje', color: 'green' },
-                { text: 'La estandarización mejora la comprensión', color: 'green' },
-                { text: 'El lenguaje coloquial es suficiente para estudiar anatomía', color: 'red' }
-            ],
-            tutor: 'Estudiar con método mejora el aprendizaje.',
-            explanation: 'El uso de referencias estandarizadas favorece el estudio anatómico.'
-        },
-        {
-            type: 'text',
-            badge: 'Integración práctica',
-            title: 'Estudio responsable',
-            instruction: 'Explica cómo aplicar de forma responsable los conceptos anatómicos en una práctica educativa.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('Aplicar') || v.includes('conceptos') || v.includes('forma')) &&
-                    (v.includes('responsable') || v.includes('implica') || v.includes('adaptar')) &&
-                    (v.includes('lenguaje'))
-                );
-            },
-            tutor: 'Pensá en formación y cuidado.',
-            explanation: 'Aplicar los conceptos anatómicos de forma responsable implica usar referencias correctas, lenguaje preciso y comprender la organización corporal para evitar errores y favorecer un aprendizaje seguro.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Cierre del bloque',
-            title: 'Aprendizajes clave',
-            instruction: 'Marcá los aprendizajes fundamentales del estudio anatómico.',
-            items: [
-                { text: 'El lenguaje técnico es innecesario', correct: false },
-                { text: 'La posición anatómica es una referencia fija', correct: true },
-                { text: 'Los planos ayudan a describir el cuerpo', correct: true },
-                { text: 'La estandarización evita confusiones', correct: true }
-            ],
-            tutor: 'Pensá en orden y precisión.',
-            explanation: 'El estudio anatómico se apoya en referencias y lenguaje estandarizado para una comprensión clara del cuerpo humano.'
-        }
-    ]
-};
-
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
@@ -1230,10 +1187,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
